@@ -1,0 +1,33 @@
+# Entornos y secretos
+venv/
+.venv/
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Archivos temporales de Python y herramientas
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Datos descargados o procesados; se conservan los marcadores
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/models/*
+!/models/.gitkeep
+
+# Bases de datos y registros
+*.sqlite
+*.sqlite3
+*.db
+logs/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
