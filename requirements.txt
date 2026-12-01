@@ -1,0 +1,25 @@
+# Versiones fijas, probadas con Python 3.11 en Windows
+
+# Datos y modelos
+pandas==3.1.2
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# PLN: spaCy y su modelo en español
+spacy==3.8.18
+es_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl
+
+# API propia
+fastapi==0.165.0
+uvicorn==0.55.0
+
+# Bot de Telegram y configuración
+python-telegram-bot==22.8
+python-dotenv==1.2.4
+
+# Notebooks y descarga de datos
+ipykernel==7.4.0
+kaggle==2.2.5
+six==1.17.0  # kaggle la necesita, pero no la instala
