@@ -23,3 +23,7 @@ python-dotenv==1.2.4
 ipykernel==7.4.0
 kaggle==2.2.5
 six==1.17.0  # kaggle la necesita, pero no la instala
+
+# Gráficos y pruebas
+matplotlib==3.11.2
+pytest==9.2.0
