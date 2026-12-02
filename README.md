@@ -4,7 +4,7 @@ Proyecto de PLN que clasifica consultas de clientes por área y urgencia, respon
 
 ## Estado
 
-Fase 0: estructura y entorno. Todavía no hay modelos entrenados, API ni bot.
+Fase 1 en curso: exploración, limpieza y anonimización de datos. Todavía no hay modelos entrenados, API ni bot.
 
 ## Carpetas
 
@@ -17,6 +17,7 @@ Fase 0: estructura y entorno. Todavía no hay modelos entrenados, API ni bot.
 - `api/`: futura API con FastAPI.
 - `bot/`: futuro bot de Telegram.
 - `models/`: modelos entrenados (no se suben a GitHub).
+- `tests/`: pruebas automáticas.
 
 ## Qué datos se usan en cada etapa
 
@@ -45,6 +46,25 @@ Activa el entorno, instala las dependencias (incluyen el modelo de spaCy) y comp
 .\venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python src/verificar_entorno.py
+```
+
+## Preparar los datos
+
+Con las credenciales de Kaggle configuradas, descarga el archivo y genera el CSV limpio:
+
+```powershell
+kaggle datasets download tobiasbueck/multilingual-customer-support-tickets -f dataset-tickets-multi-lang3-4k.csv -p data/raw
+python -m src.preprocesar
+```
+
+El resultado se guarda en `data/processed/tickets_es.csv`. Para explorar los datos, abre `notebooks/01_exploracion.ipynb` en VS Code y elige el entorno `venv`.
+
+Las equivalencias de áreas y urgencias son provisorias. La anonimización detecta correos, RUT y teléfonos con formatos comunes, pero no nombres ni direcciones escritos libremente.
+
+## Ejecutar las pruebas
+
+```powershell
+python -m pytest
 ```
 
 ## Configuración secreta
