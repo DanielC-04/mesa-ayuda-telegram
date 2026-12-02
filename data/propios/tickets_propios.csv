@@ -1,0 +1,81 @@
+id,texto,area,urgencia,notas
+1,el wifi no me funciona ns pq ayuda,soporte técnico,baja,
+2,como actualizo la app en mi cel porfa ns como hacer,soporte técnico,baja,Idea: duda sobre como actualizar la app en el celular
+3,"mi router parpadea ns pq hace eso, necesito ayuda",soporte técnico,baja,Idea: pregunta por luces del router (todo funciona pero parpadea)
+4,"hola como hgo para cambiar la contraseña del wifi, porfa ayudame",soporte técnico,baja,Idea: quiere cambiar la clave del wifi sin apuro
+5,"quiero hacer un reclamo, ns poq el internet no me funciona no carga ni funciona, llevo varios dias intentando",soporte técnico,media,Idea: internet lento todo el dia usando negacion (no carga / no anda)
+6,"hola en mi pieza no me llega el wifi, ns poq no funciona, necesito una revision en casa xfa",soporte técnico,media,Idea: microcortes de wifi en piezas lejanas
+7,"cuando intento enviar el codigo al correo no me llega, arreglen eso, necessito seguir con mis asuntos",soporte técnico,media,Idea: no le llegan los correos o falla al iniciar sesion en la app
+8,"iba caminando y los datos ns que le pasaron que no funcionan cachai, al tiro se apagan y no funcionan ns poq, ayuda xfa",soporte técnico,media,Idea: datos moviles no funcionan bien en la calle
+9,"mira cabro necesito ayuda con esta wea mi tele no se conecta al router de la casa no se poq, intento con mi compu y tmpoco asi que no e sabido k pasa",soporte técnico,media,Idea: televisor o notebook no se conecta al router
+10,"Buenas solicito soporte con mi problema, al meter el chip en mi celu no coge senal o cuando le dai la gana de volver la señal es inestable ns poq mi celu es +56948067875",soporte técnico,media,Idea: problema con el chip o senal inestable (incluir fono inventado para probar anonimizacion)
+11,Neceisto AYUDA URgente!!! el wifi se a caido todo ns pq a pasao eso necesito ayuda xfa,soporte técnico,crítica,Idea: caida total de internet en plena reunion o teletrabajo
+12,"OIGAN!!! alguien a entrao a mi cuenta, xfa ayuda que no e sabido que hace",soporte técnico,crítica,Idea: cuenta posiblemente hackeada o accesos extranos
+13,"nesesito ayuda e, toa la madruga no a llegado el wifi cabro, esto es un problema grave pq no an resuelto eso aun",soporte técnico,crítica,Idea: sin servicio de fibra desde la madrugada en toda la casa
+14,"URGEMTE!!!!!! el cosa del interne uele a quemao, ns pq esta asi, nesesito ayuda urgente xfa",soporte técnico,crítica,Idea: router con olor a quemado o se apago por completo
+15,"buen dia mi linea telefonica ha sido afectada o cortada ns si esto es un error ya que he mantenido mis pagos en las fechas que son, ayuda xfa",soporte técnico,crítica,Idea: linea movil cortada por error y necesita llamar urgente
+16,"se an caido las transancciones de la empresa, no emos podido acer nada ns k le paasa",soporte técnico,crítica,Idea: empresa o negocio sin conexion y sin poder usar transbank/sistema
+17,"buen dia tengo una consulta, Cuando vence la boleta? Necesito esa ifnromacion",facturación y pagos,baja,Idea: pregunta cuando vence la boleta del mes
+18,Holaa que metodos de pago tienen disponibles,facturación y pagos,baja,Idea: consulta por medios de pago disponibles
+19,kisiera dscargar una boleta que hice ace 5 anos xfa el sistema no me deja,facturación y pagos,baja,Idea: quiere descargar una boleta antigua
+20,hola como activo el pago automatico con mi tarjeta xfa,facturación y pagos,baja,
+21,"oye revise la boleta y sale un cobro chico de mantencion q no cacho que es, me explican?",facturación y pagos,baja,
+22,"este mes me salio la cuenta super cara y no contrate nada extra, revisen pq subio tanto",facturación y pagos,media,
+23,"pague ayer por transferencia pero en la app todavia me sale deuda pendiente, cuanto se demora?",facturación y pagos,media,
+24,"no me ha llegado la boleta de este mes a mi correo cliente.prueba@ejemplo.cl, me la reenvian xfa",facturación y pagos,media,correo ficticio para probar anonimizacion
+25,"estoy tratando de pagar con debito en la pagina y no me deja, me tira error a cada rato",facturación y pagos,media,
+26,"buenas necesito cambiar mi boleta a factura pq es para mi pyme, como lo hago?",facturación y pagos,media,
+27,"ando atrasado con dos boletas y quiero pedir convenio de pago pa q no me corten, se puede?",facturación y pagos,media,
+28,"OIGAN me cobraron dos veces la misma boleta en la tarjeta!! devuelvan esa plata urgente",facturación y pagos,crítica,
+29,"me cortaron el servicio recien y yo tengo la cuenta al dia!! tengo el comprobante aca ayuden al tiro",facturación y pagos,crítica,
+30,"URGENTE me aparecio un cargo de 180 lucas q yo nunca autorice, parece fraude revisen ahora xfa",facturación y pagos,crítica,
+31,"me llego aviso q me cortan hoy mismo pero yo ya pague el lunes, no me vayan a cortar xfa",facturación y pagos,crítica,
+32,"bloquearon mi cuenta por una deuda q no existe y no puedo trabajar, necesito solucion hoy",facturación y pagos,crítica,
+33,hola q planes de internet hogar tienen ahora y cuanto valen,ventas,baja,
+34,buenas quiero saber precios de planes de celu con harta giga xfa,ventas,baja,
+35,oye venden el samsung a55 o audifonos bluetooth en la tienda?,ventas,baja,
+36,tienen alguna promo pa clientes nuevos en fibra optica?,ventas,baja,
+37,"hola si me quiero portar desde otra compania, q papeles o requisitos piden?",ventas,baja,
+38,la instalacion de la fibra tiene costo aparte o viene gratis con el plan?,ventas,baja,
+39,"quiero subir los megas de mi plan actual pq se queda corto en la casa, cuanto sube?",ventas,media,
+40,"me cambio de depto esta semana y quiero contratar internet al tiro, como agendo?",ventas,media,
+41,"buen dia necesito cotizar 4 planes moviles y fibra para mi negocio, con quien hablo?",ventas,media,
+42,"quiero renovar mi celu con plan pero antes quiero saber si tienen stock real en bodega",ventas,media,
+43,"quiero portar mi linea y la de mi pareja juntas, hacen descuento por las dos?",ventas,media,
+44,"intente comprar un equipo por la web y no me aplico el codigo de descuento, ayuden xfa",ventas,media,
+45,"compre un celu con despacho express pa hoy y todavia no me llega ni correo de confirmacion!!",ventas,crítica,
+46,"tengo instalacion agendada pa hoy pq me acabo de cambiar y nadie confirma, necesito internet hoy si o si",ventas,crítica,
+47,"URGENTE abrimos el local hoy en la tarde y aun no activan el plan empresa q pagamos",ventas,crítica,
+48,"la portabilidad era hoy en la manana y fallo, quede totalmente sin linea necesito ayuda ahora",ventas,crítica,
+49,hola cuantos dias tengo de plazo pa devolver algo que compre online?,devoluciones,baja,
+50,como funciona la garantia si un equipo me sale malo despues?,devoluciones,baja,
+51,"compre un cargador pero la caja esta sellada, lo puedo cambiar por otro color o modelo?",devoluciones,baja,
+52,donde tengo q ir a dejar un producto cuando pido devolucion?,devoluciones,baja,
+53,cuanto se demora en llegar la plata del reembolso a la cuenta mas o menos?,devoluciones,baja,
+54,"compre unos audifonos la semana pasada y no me gustaron como suenan, los quiero devolver",devoluciones,media,
+55,"me llego el pedido pero la caja venia toda abollada y falta el cable usb, q hago?",devoluciones,media,
+56,"pedi un reembolso hace 10 dias y todavia no me depositan nada, como va eso?",devoluciones,media,
+57,"el cargador q compre no le hace a mi compu, puedo cambiarlo x otro compatible?",devoluciones,media,
+58,"ingrese una devolucion en la app pero quedo pegada en revision hace dias y no avanza",devoluciones,media,
+59,"el celu nuevo q compre se reinicia solo a ratos, quiero usar la garantia xfa",devoluciones,media,
+60,"ME MANDARON OTRO PRODUCTO NADA QUE VER y lo necesitaba pa hoy!! solucionen esto urgente",devoluciones,crítica,
+61,"el telefono nuevo llego con la pantalla trizada y la bateria hinchada!! necesito cambio inmediato",devoluciones,crítica,
+62,"devolvi el equipo hace casi un mes, ya lo recibieron y aun no me devuelven mi plata!!",devoluciones,crítica,
+63,"URGENTE abri el paquete del despacho y la caja venia vacia!! alguien saco el equipo",devoluciones,crítica,
+64,"el cargador q me vendieron tira chispas y se calienta demasiado, es peligroso quiero devolucion ya",devoluciones,crítica,
+65,hola a q hora abren y cierran las sucursales los sabados?,atención general,baja,
+66,cual es la tienda mas cercana al centro para ir a consultar?,atención general,baja,
+67,tienen algun numero de telefono oficial o solo atienden por aca?,atención general,baja,
+68,hola quiero saber si tienen cobertura de fibra en maipu sector el abrazo,atención general,baja,
+69,como puedo actualizar mi direccion y mi correo en los datos de mi cuenta?,atención general,baja,
+70,hice una consulta la semana pasada y queria saber en q estado quedo mi caso,atención general,baja,
+71,"fui a la sucursal hoy y me atendieron super mal, donde puedo dejar un reclamo formal?",atención general,media,
+72,"porfa necesito hablar con una persona real, el bot no me entiende lo que necesito",atención general,media,
+73,"quiero consultar como cambiar el titular o dar de baja el servicio, mi rut es 12.345.678-5",atención general,media,RUT ficticio para probar anonimizacion
+74,"ingrese un reclamo hace dos semanas y nadie me responde todavia, hasta cuando espero?",atención general,media,
+75,"estuvimos 4 dias sin servicio la semana pasada, corresponde alguna compensacion en la cuenta?",atención general,media,
+76,necesito sacar hora para ir a retirar un chip presencialmente como lo agendo?,atención general,media,
+77,"URGENTE alguien contrato un plan a mi nombre sin mi permiso!! me suplantaron la identidad ayuden ahora",atención general,crítica,
+78,"exijo hablar con un supervisor AHORA MISMO o voy directo al SERNAC, esto ya es impresentable",atención general,crítica,
+79,"GRAVE!! en mi perfil me estan saliendo datos y boletas de otra persona q no conozco, arreglen esto ya",atención general,crítica,
+80,"por favor ayuda urgente mi abuela es adulta mayor esta incomunicada hace horas y nadie contesta",atención general,crítica,
