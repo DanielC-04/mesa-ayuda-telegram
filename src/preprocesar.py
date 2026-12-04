@@ -43,6 +43,8 @@ _RUT_SIN_GUION = re.compile(
 
 # En Chile, después del código +56 o 0056 vienen 9 dígitos, con o sin separadores.
 _FONO_PREFIJO = re.compile(r"(?<![\w+])\(?(?:\+|00)56\)?[\s().-]*(?:\d[\s().-]*){8}\d(?!\d)")
+# Otros números internacionales: entre 8 y 15 dígitos después del signo +.
+_FONO_INTERNACIONAL = re.compile(r"(?<![\w+])\+(?:\d[\s().-]*){7,14}\d(?![\w+])")
 _FONO_56 = re.compile(r"(?<!\d)56[\s-]?[2-9]\d{8}(?!\d)")
 # Un pedido de nueve cifras que empieza por 9 puede parecer móvil; se prioriza privacidad.
 _FONO_MOVIL = re.compile(r"(?<!\d)(?:56[\s-]*)?9[\s.-]*\d{4}[\s.-]*\d{4}(?!\d)")
@@ -59,6 +61,9 @@ _ABREVIATURAS = {
     "xq": "porque", "pq": "porque", "porq": "porque", "q": "que", "k": "que",
     "tb": "también", "tmb": "también", "xfa": "por favor", "porfa": "por favor",
     "x": "por", "nose": "no sé", "toy": "estoy", "msj": "mensaje",
+    "qsiera": "quisiera", "kisiera": "quisiera", "qiero": "quiero", "kiero": "quiero",
+    "poq": "porque", "ns": "no sé", "bn": "bien", "dsp": "después",
+    "dps": "después", "nd": "nada",
 }
 
 
@@ -89,7 +94,7 @@ def anonimizar(texto) -> str:
     texto = _RUT.sub("<RUT>", texto)
     # \1 conserva la etiqueta que escribió el cliente, por ejemplo "rut: ".
     texto = _RUT_SIN_GUION.sub(r"\1<RUT>", texto)
-    for patron in (_FONO_PREFIJO, _FONO_56, _FONO_MOVIL, _FONO_FIJO_SEPARADO):
+    for patron in (_FONO_PREFIJO, _FONO_INTERNACIONAL, _FONO_56, _FONO_MOVIL, _FONO_FIJO_SEPARADO):
         texto = patron.sub("<FONO>", texto)
     texto = _FONO_CON_ETIQUETA.sub(r"\1<FONO>", texto)
     return texto

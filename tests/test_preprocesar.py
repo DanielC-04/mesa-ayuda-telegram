@@ -199,6 +199,28 @@ def test_telefono_junto_necesita_etiqueta():
     assert anonimizar("pedido 22345678") == "pedido 22345678"
 
 
+@pytest.mark.parametrize("dato", [
+    "+5978977976", "+59178977976", "+1 415 555 2671", "+56978977976",
+])
+def test_anonimiza_telefonos_internacionales(dato):
+    assert "<FONO>" in anonimizar(dato)
+
+
+@pytest.mark.parametrize("dato", ["+1234", "mi pedido 123456789"])
+def test_no_anonimiza_prefijo_corto_ni_pedido(dato):
+    assert anonimizar(dato) == dato
+
+
+def test_abreviaturas_chilenas_de_chat():
+    quisiera = preprocesar("qsiera saber")
+    assert "querer" in quisiera.split() or "quisiera" in quisiera.split()
+    assert "qseir" not in quisiera.split()
+    assert preprocesar("kiero cambiar mi plan").startswith("querer")
+    resultado = preprocesar("ns poq no anda")
+    assert "no" in resultado.split()
+    assert "porque" in resultado.split()
+
+
 def test_otros_marcadores_del_dataset():
     assert anonimizar("<Company Name> <order_id> <ord_num>") == "<EMPRESA> <PEDIDO> <PEDIDO>"
     assert preprocesar("<Company Name>") == ""
