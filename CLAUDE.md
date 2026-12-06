@@ -52,14 +52,19 @@ Flujo de trabajo: probar en un notebook y, cuando funcione, pasar la función a 
 
 ## Plan
 
-| Semana | Trabajo | Hito |
-| --- | --- | --- |
-| 1 (30/11 – 4/12) | Entorno, repositorio, descargar datos, filtrar español, limpiar, anonimizar, banco de preguntas y tickets propios | Repositorio y corpus listos |
-| 2 (7/12 – 11/12) | TF-IDF, línea base de reglas, tres clasificadores, validación cruzada | Avance en el Taller 3 (11/12) |
-| 3 (14/12 – 18/12) | Buscador de respuestas, umbral de confianza, API FastAPI, prueba con tickets propios | API funcionando |
-| 4 (21/12 – 26/12) | Bot de Telegram conectado a la API, registro de decisiones, informe y defensa | Demo en vivo (PEP 3) |
+**Plazo adelantado (5/12/2026): el proyecto completo debe estar listo el viernes 18/12.** Se comprimen las semanas 2 a 4:
 
-Si falta tiempo, recortar en este orden: registro en CSV en vez de SQLite → Zenodo opcional → banco de 30 preguntas.
+| Fechas | Trabajo | Hito |
+| --- | --- | --- |
+| 30/11 – 5/12 | Entorno, corpus, anonimización, particiones, línea base, traducciones | Hecho |
+| 6/12 – 9/12 | `src/entrenar.py` y `src/evaluar.py` (3 clasificadores × área y urgencia, validación cruzada), notebook `02_modelos.ipynb`, elegir modelo | Resultados contra las metas |
+| 9/12 – 11/12 | `src/decidir.py` (urgencia → preguntas frecuentes → área, umbrales), `api/main.py` | API funcionando para el Taller 3 (11/12) |
+| 12/12 – 14/12 | `bot/bot.py` conectado a la API, registro en CSV, prueba final con los 80 tickets propios | Bot funcionando |
+| 15/12 – 16/12 | Análisis de errores, costo, informe, README | Informe listo |
+| 17/12 | Ensayo de la demo y margen para imprevistos | — |
+| 18/12 | Entrega | Proyecto listo |
+
+Recortes ya decididos por el plazo: registro en CSV (no SQLite); Zenodo fuera (solo si sobra tiempo); TF-IDF de trozos de palabra se prueba en una sola corrida, sin búsqueda de hiperparámetros. Daniel puede adelantar en paralelo lo que solo él puede hacer: crear el bot con BotFather (token en `.env`) y los grupos de Telegram por área.
 
 ## Cómo trabajar con el estudiante
 
@@ -80,6 +85,10 @@ Si falta tiempo, recortar en este orden: registro en CSV en vez de SQLite → Ze
 - **Roles:** Kaggle es para entrenar y hacer validación cruzada; los tickets propios y los de Zenodo son solo para la prueba final; los mensajes de Telegram son uso real, sin etiquetas, y el modelo no aprende solo de ellos.
 - **Aprobado por el profesor (4/12/2026):** `high` = «crítica»; el bot revisa la urgencia antes que las preguntas frecuentes (lo crítico va a una persona); el mapeo de 10 colas a 5 áreas se mantiene; se puede **traducir tickets** de otros idiomas y **usar las preguntas frecuentes como datos de entrenamiento**, en ambos casos solo para entrenar (nunca en la parte que se evalúa).
 - **Cambio de dominio:** Kaggle es largo, formal y de empresas; los tickets propios son cortos, de chat chileno y del hogar («boleta», «chip» y «celular» aparecen 0 veces en Kaggle). Mitigaciones previstas para la semana 2: trozos de palabra en TF-IDF, preguntas frecuentes y traducciones como datos extra, y versiones cortas de Kaggle. Zenodo queda como anexo opcional (categorías de informática interna, sin urgencia).
+- **Metas (fijadas el 5/12, antes de entrenar):** F1-macro de área ≥ 0,6; ninguna área con F1 < 0,4; recall de «crítica» ≥ 0,8; y superar claramente a la línea base de reglas. Las palabras clave de `src/linea_base.py` están aprobadas por Daniel y no se tocan después de ver resultados.
+- **Semana 2 hecha (5/12):** `src/particionar.py` (45 grupos de casi repetidos; 5 particiones estratificadas por área+urgencia), `src/linea_base.py` (reglas), `src/traducir.py` (MarianMT de/en/fr; Kaggle trae el mismo ticket en varios idiomas, así que se descartan traducciones con coseno ≥ 0,4 contra el español: quedan 102 nuevas, ventas 32→70 y devoluciones 42→106; columna `usar_para_entrenar`). Sigue: tarea 3 `src/entrenar.py`, tarea 4 `src/evaluar.py`, notebook `02_modelos.ipynb`, Taller 3 el 11/12. Entrega final adelantada al 18/12 (ver Plan).
+- **Modelos y umbrales (5/12):** regresión logística para área (español + traducciones + preguntas frecuentes) y urgencia (español + traducciones); el SVM era 0,035 mejor en área, dentro de la variación, pero no da probabilidades. Validación cruzada: área F1-macro 0,67 (atención general F1 0,38, no cumple), urgencia recall crítica con umbral. Umbrales en `models/umbrales.json`, elegidos con criterios fijados antes: crítica 0,33 (recall 0,81, precisión 0,63, deriva 54 % de Kaggle, donde 42 % es crítico), duda de área 0,37 (cobertura 72 %, exactitud 86 %), preguntas frecuentes 0,50 (precisión 91 %). `src/decidir.py` (clase `Asistente`) y `api/main.py` (`GET /salud`, `POST /clasificar`) funcionan; 120 pruebas.
+- **Opción B (elegida por Daniel el 5/12, pendiente de confirmar con el profesor en el Taller 3):** si es crítica y calza con una pregunta frecuente, el bot responde con `confirmar=True` y botones «Me sirvió / No me sirvió»; deriva a una persona si no sirve o si no contesta. Las emergencias de seguridad o dinero (`EMERGENCIAS` en `decidir.py`: hackear, fraude, estafar, robar…) van siempre a una persona. En Kaggle solo 4 de 338 críticos calzan con una pregunta frecuente.
 - **Notion:** apuntes, reuniones, plan semanal y bitácora de errores del PLN están en la página «Proyecto: Asistente de mesa de ayuda en Telegram».
 
 ## Estado al 1/12/2026

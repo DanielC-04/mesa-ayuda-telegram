@@ -9,7 +9,7 @@ import sys
 
 from src.preprocesar import anonimizar, preprocesar
 
-# Ejemplos con datos inventados: nunca usar datos personales reales.
+# Ejemplos con datos inventados.
 EJEMPLOS = [
     "hola xq no me funciona el internet?? mi celu es +56 9 1234 5678",
     "no me llego la boleta a mi correo cliente.prueba@ejemplo.cl, me la reenvian xfa",
@@ -26,7 +26,7 @@ def mostrar(texto: str) -> None:
 
 
 def main() -> None:
-    # La consola de Windows a veces no usa UTF-8; así se ven bien tildes y ñ.
+    
     sys.stdout.reconfigure(encoding="utf-8")
 
     if len(sys.argv) > 1:
