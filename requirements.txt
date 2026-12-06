@@ -27,3 +27,11 @@ six==1.17.0  # kaggle la necesita, pero no la instala
 # Gráficos y pruebas
 matplotlib==3.11.2
 pytest==9.2.0
+
+# Traducción de datos de entrenamiento (MarianMT, solo para preparar datos)
+# torch se descarga en su versión para CPU (sin GPU) desde el índice de PyTorch.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+transformers==5.26.0
+sentencepiece==0.2.3
+sacremoses==0.2.0
