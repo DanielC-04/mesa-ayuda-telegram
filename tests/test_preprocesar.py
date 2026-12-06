@@ -235,3 +235,10 @@ def test_negaciones_con_tilde_dentro_de_una_frase():
     terminos = preprocesar("ningún técnico vino y jamás llamaron").split()
     assert "ningun" in terminos
     assert "jamas" in terminos
+
+
+def test_hola_no_llega_al_modelo():
+    # spaCy lematiza 'hola' como 'holar' en contexto; no debe colarse.
+    resultado = preprocesar("hola xq no me funciona el internet").split()
+    assert "hola" not in resultado and "holar" not in resultado
+    assert resultado[:2] == ["porque", "no"]

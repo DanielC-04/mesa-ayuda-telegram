@@ -10,7 +10,7 @@ import pandas as pd
 import spacy
 
 
-# Mapeo provisional hasta que el profesor confirme las áreas.
+# Mapeo de colas a áreas, aprobado por el profesor el 4/12/2026.
 MAPA_AREAS = {
     "Technical Support": "soporte técnico",
     "Product Support": "soporte técnico",
@@ -24,7 +24,7 @@ MAPA_AREAS = {
     "Human Resources": "atención general",
 }
 
-# Mapeo provisional hasta que el profesor confirme la urgencia.
+# high = crítica, aprobado por el profesor el 4/12/2026.
 MAPA_URGENCIA = {"low": "baja", "medium": "media", "high": "crítica"}
 
 _MARCADORES = {
@@ -75,7 +75,7 @@ def _normalizar(token):
     )).lower()
 
 
-_STOPWORDS = {_normalizar(x) for x in "el la los las un una uno unos unas de del a al ante bajo con contra desde en entre hacia hasta para por según sin sobre tras y e o u pero que como yo tu tú usted ustedes nosotros nos nuestro nuestra si me te se mi mis su sus lo le les este esta estos estas eso esto ella ellas ellos quien cual cuando donde".split()}
+_STOPWORDS = {_normalizar(x) for x in "hola el la los las un una uno unos unas de del a al ante bajo con contra desde en entre hacia hasta para por según sin sobre tras y e o u pero que como yo tu tú usted ustedes nosotros nos nuestro nuestra si me te se mi mis su sus lo le les este esta estos estas eso esto ella ellas ellos quien cual cuando donde".split()}
 _NEGACIONES = {_normalizar(x) for x in "no ni nunca jamás tampoco sin nada nadie ningún ninguno".split()}
 _STOPWORDS.difference_update(_NEGACIONES)
 
@@ -130,6 +130,10 @@ def preprocesar_lote(textos) -> list[str]:
             # Se conserva la negación original: 'no funciona' no puede quedar como 'funciona'.
             if original in _NEGACIONES:
                 tokens.append(original)
+                continue
+            # La stopword se revisa también en la palabra original: spaCy a veces
+            # lematiza mal palabras cortas ('hola' -> 'holar') y se colarían.
+            if original in _STOPWORDS:
                 continue
             for parte in partes:
                 # Se filtra solo lo numérico; cifras con letras son datos útiles (mp3).
