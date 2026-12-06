@@ -72,3 +72,30 @@ def test_hash_chat_es_corto_y_determinista():
 
 def test_formato_id_caso():
     assert nuevo_caso_id(date(2026, 12, 6), 1) == "C-20261206-0001"
+
+
+def test_mensaje_muy_largo():
+    from bot.logica import es_muy_largo
+    assert not es_muy_largo("a" * 2000)
+    assert es_muy_largo("a" * 2001)
+
+
+def test_contador_continua_desde_el_registro(tmp_path):
+    from bot import logica
+    ruta = tmp_path / "registro.csv"
+    hoy = date(2026, 12, 6)
+    assert logica.iniciar_contador(ruta, hoy) == 0
+    for caso in ["C-20261206-0003", "C-20261206-0007", "C-20261205-0099"]:
+        guardar_registro(ruta, {"caso_id": caso, "evento": "clasificacion"})
+    assert logica.iniciar_contador(ruta, hoy) == 7
+    assert logica.nuevo_caso_id(hoy) == "C-20261206-0008"
+
+
+def test_pendientes_sin_cerrar(tmp_path):
+    from bot.logica import pendientes_sin_cerrar
+    ruta = tmp_path / "registro.csv"
+    filas = [("C-1", "clasificacion", True), ("C-2", "clasificacion", True),
+             ("C-2", "confirmacion", True), ("C-3", "clasificacion", False)]
+    for caso, evento, confirmar in filas:
+        guardar_registro(ruta, {"caso_id": caso, "evento": evento, "confirmar": confirmar})
+    assert [f["caso_id"] for f in pendientes_sin_cerrar(ruta)] == ["C-1"]

@@ -9,8 +9,9 @@ from dotenv import load_dotenv
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import Application, CallbackQueryHandler, CommandHandler, MessageHandler, filters
 
-from bot.logica import (AREA_A_VARIABLE, aviso_grupo, fila_registro, guardar_registro,
-                        hash_chat, nuevo_caso_id, planificar)
+from bot.logica import (AREA_A_VARIABLE, MENSAJE_MUY_LARGO, MENSAJE_SOLO_TEXTO, aviso_grupo,
+                        es_muy_largo, fila_registro, guardar_registro, hash_chat,
+                        iniciar_contador, nuevo_caso_id, pendientes_sin_cerrar, planificar)
 
 RAIZ = Path(__file__).resolve().parent.parent
 RUTA_REGISTRO = RAIZ / "data" / "registro" / "decisiones.csv"
@@ -87,6 +88,9 @@ async def mensaje_texto(update: Update, context):
         return
     chat_id = update.effective_chat.id
     chat_hash = hash_chat(chat_id)
+    if es_muy_largo(update.message.text):
+        await update.message.reply_text(MENSAJE_MUY_LARGO)
+        return
     try:
         async with httpx.AsyncClient(timeout=10.0) as cliente:
             respuesta = await cliente.post(context.application.bot_data["config"]["api_url"] + "/clasificar",
@@ -117,6 +121,29 @@ async def mensaje_texto(update: Update, context):
         await enviar_aviso(context.application, plan["area_grupo"], plan["aviso_grupo"])
 
 
+async def no_es_texto(update: Update, context):
+    """Responde a fotos, stickers, audios o archivos en vez de ignorarlos."""
+    await update.message.reply_text(MENSAJE_SOLO_TEXTO)
+
+
+async def al_iniciar(aplicacion):
+    """Retoma el estado después de un reinicio usando el registro CSV."""
+    iniciar_contador(RUTA_REGISTRO)
+    # Los casos que esperaban los botones se perdieron al reiniciar: se derivan
+    # ahora al grupo. Al cliente no se le puede avisar porque el registro solo
+    # guarda el hash de su chat, no el ID (privacidad).
+    for fila in pendientes_sin_cerrar(RUTA_REGISTRO):
+        resultado = dict(fila)
+        for campo in ("prob_area", "prob_critica"):
+            resultado[campo] = float(fila.get(campo) or 0)
+        aviso = aviso_grupo(resultado, fila["caso_id"], "🔴 CRÍTICO",
+                            "El bot se reinició antes de que el cliente confirmara")
+        await enviar_aviso(aplicacion, fila.get("area"), aviso)
+        registrar(resultado, fila["caso_id"], fila.get("chat_hash", ""),
+                  "confirmacion", "sin_respuesta", True)
+        logger.info("Caso pendiente %s derivado tras el reinicio", fila["caso_id"])
+
+
 async def confirmar(update: Update, context):
     consulta = update.callback_query
     await consulta.answer()
@@ -145,7 +172,7 @@ def main():
     # httpx escribe cada URL de Telegram, y la URL contiene el token: se silencia.
     logging.getLogger("httpx").setLevel(logging.WARNING)
     config = cargar_configuracion()
-    aplicacion = Application.builder().token(config["token"]).build()
+    aplicacion = Application.builder().token(config["token"]).post_init(al_iniciar).build()
     aplicacion.bot_data["config"] = config
     aplicacion.bot_data["pendientes"] = {}
     aplicacion.bot_data["tareas"] = set()
@@ -154,6 +181,8 @@ def main():
     aplicacion.add_handler(CallbackQueryHandler(confirmar, pattern=r"^(sirvio|nosirvio):"))
     aplicacion.add_handler(MessageHandler(filters.ChatType.PRIVATE & filters.TEXT & ~filters.COMMAND,
                                           mensaje_texto))
+    aplicacion.add_handler(MessageHandler(filters.ChatType.PRIVATE & ~filters.TEXT & ~filters.COMMAND,
+                                          no_es_texto))
     logger.info("Bot iniciado. Detén con Ctrl+C.")
     aplicacion.run_polling()
 

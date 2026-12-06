@@ -130,3 +130,56 @@ def guardar_registro(ruta, fila):
         if nuevo:
             escritor.writeheader()
         escritor.writerow(fila)
+
+
+# Mismo límite que la API (api/main.py); se revisa antes para avisar con claridad.
+LARGO_MAXIMO = 2000
+
+MENSAJE_SOLO_TEXTO = ("Por ahora solo entiendo mensajes de texto. "
+                      "Escríbeme tu consulta en pocas palabras, por favor.")
+MENSAJE_MUY_LARGO = (f"Tu mensaje es muy largo (más de {LARGO_MAXIMO} caracteres). "
+                     "Resúmelo en pocas líneas, por favor.")
+
+
+def es_muy_largo(texto):
+    """Indica si el mensaje supera el largo que acepta la API."""
+    return len(texto) > LARGO_MAXIMO
+
+
+def _leer_registro(ruta):
+    """Lee el registro como lista de filas; vacío si aún no existe."""
+    archivo = Path(ruta)
+    if not archivo.exists() or archivo.stat().st_size == 0:
+        return []
+    with archivo.open(encoding="utf-8", newline="") as entrada:
+        return list(csv.DictReader(entrada))
+
+
+def iniciar_contador(ruta, fecha=None):
+    """Continúa la numeración de casos del día leyendo el registro.
+
+    Sin esto, al reiniciar el bot el contador volvía a 0001 y se repetían
+    números de caso el mismo día.
+    """
+    global _contador, _fecha_contador
+    dia = fecha or date.today()
+    prefijo = f"C-{dia:%Y%m%d}-"
+    numeros = [int(fila["caso_id"][len(prefijo):]) for fila in _leer_registro(ruta)
+               if fila.get("caso_id", "").startswith(prefijo)
+               and fila["caso_id"][len(prefijo):].isdigit()]
+    _fecha_contador = dia
+    _contador = max(numeros, default=0)
+    return _contador
+
+
+def pendientes_sin_cerrar(ruta):
+    """Casos que pidieron confirmación y no tienen respuesta en el registro.
+
+    Pasa cuando el bot se reinicia mientras esperaba los botones: la espera
+    vivía en memoria y se perdió. Devuelve la fila de clasificación de cada uno.
+    """
+    filas = _leer_registro(ruta)
+    cerrados = {f["caso_id"] for f in filas if f.get("evento") == "confirmacion"}
+    return [f for f in filas
+            if f.get("evento") == "clasificacion" and f.get("confirmar") == "True"
+            and f["caso_id"] not in cerrados]
