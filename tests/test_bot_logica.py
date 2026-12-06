@@ -1,7 +1,8 @@
 ﻿import csv
 from datetime import date
 
-from bot.logica import aviso_grupo, guardar_registro, hash_chat, nuevo_caso_id, planificar
+from bot.logica import (aviso_grupo, cargar_casos, eliminar_caso, guardar_casos, guardar_registro,
+                        hash_chat, nombre_tema, nuevo_caso_id, planificar)
 
 
 def base(**cambios):
@@ -72,6 +73,32 @@ def test_hash_chat_es_corto_y_determinista():
 
 def test_formato_id_caso():
     assert nuevo_caso_id(date(2026, 12, 6), 1) == "C-20261206-0001"
+
+
+def test_tema_usa_cinco_palabras_y_limita_largo():
+    nombre = nombre_tema("🔴", "C-1", "uno dos tres cuatro cinco seis")
+    assert nombre == "🔴 C-1 · uno dos tres cuatro cinco"
+    assert len(nombre_tema("🎫", "C-1", "x" * 200)) == 128
+
+
+def test_casos_se_guardan_se_cargan_y_se_pueden_borrar(tmp_path):
+    ruta = tmp_path / "registro" / "casos.json"
+    casos = {"C-1": {"texto_original": "privado"}}
+    guardar_casos(ruta, casos)
+    assert cargar_casos(ruta) == casos
+    recuperados = cargar_casos(ruta)
+    eliminar_caso(ruta, recuperados, "C-1")
+    assert cargar_casos(ruta) == {}
+
+
+def test_csv_antiguo_se_rota_si_cambia_el_encabezado(tmp_path):
+    ruta = tmp_path / "decisiones.csv"
+    ruta.write_text("caso_id,evento\nC-1,clasificacion\n", encoding="utf-8")
+    guardar_registro(ruta, {"caso_id": "C-2", "evento": "tomado"})
+    respaldos = list(tmp_path.glob("decisiones_anterior_*.csv"))
+    assert len(respaldos) == 1
+    assert "C-1" in respaldos[0].read_text(encoding="utf-8")
+    assert ruta.read_text(encoding="utf-8").startswith("fecha_hora,caso_id")
 
 
 def test_mensaje_muy_largo():

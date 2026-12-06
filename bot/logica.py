@@ -2,6 +2,9 @@
 
 import csv
 import hashlib
+import json
+import logging
+import os
 from datetime import date, datetime
 from pathlib import Path
 
@@ -15,6 +18,34 @@ AREA_A_VARIABLE = {
 
 _contador = 0
 _fecha_contador = None
+logger = logging.getLogger(__name__)
+
+def nombre_tema(emoji, caso_id, texto_anonimo):
+    palabras = (texto_anonimo or "").split()[:5]
+    nombre = f"{emoji} {caso_id} · {' '.join(palabras)}".rstrip()
+    return nombre[:128]
+
+
+def cargar_casos(ruta):
+    archivo = Path(ruta)
+    if not archivo.exists():
+        return {}
+    with archivo.open(encoding="utf-8") as entrada:
+        return json.load(entrada)
+
+
+def guardar_casos(ruta, casos):
+    archivo = Path(ruta)
+    archivo.parent.mkdir(parents=True, exist_ok=True)
+    temporal = archivo.with_name(archivo.name + ".tmp")
+    with temporal.open("w", encoding="utf-8") as salida:
+        json.dump(casos, salida, ensure_ascii=False, indent=2)
+    os.replace(temporal, archivo)
+
+
+def eliminar_caso(ruta, casos, caso_id):
+    casos.pop(caso_id, None)
+    guardar_casos(ruta, casos)  # Se borra el original al cerrar para limitar su retención.
 
 
 def nuevo_caso_id(fecha=None, contador=None):
@@ -95,7 +126,8 @@ def hash_chat(chat_id):
 
 
 def fila_registro(resultado, caso_id, chat_hash, evento="clasificacion",
-                  resultado_confirmacion="", derivado=False, fecha_hora=None):
+                  resultado_confirmacion="", derivado=False, fecha_hora=None,
+                  agente_hash="", nota=""):
     """Prepara una fila con las columnas acordadas para el CSV."""
     return {
         "fecha_hora": fecha_hora or datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -114,6 +146,8 @@ def fila_registro(resultado, caso_id, chat_hash, evento="clasificacion",
         "confirmar": resultado.get("confirmar", False),
         "resultado_confirmacion": resultado_confirmacion,
         "derivado": derivado,
+        "agente_hash": agente_hash,
+        "nota": nota,
     }
 
 
@@ -121,10 +155,19 @@ def guardar_registro(ruta, fila):
     """Agrega una fila al CSV y escribe el encabezado si hace falta."""
     columnas = ["fecha_hora", "caso_id", "chat_hash", "evento", "texto_anonimo",
                 "area", "prob_area", "urgencia", "prob_critica", "accion", "motivo",
-                "faq_id", "similitud_faq", "confirmar", "resultado_confirmacion", "derivado"]
+                "faq_id", "similitud_faq", "confirmar", "resultado_confirmacion", "derivado",
+                "agente_hash", "nota"]
     archivo = Path(ruta)
     archivo.parent.mkdir(parents=True, exist_ok=True)
     nuevo = not archivo.exists() or archivo.stat().st_size == 0
+    if not nuevo:
+        with archivo.open(encoding="utf-8", newline="") as entrada:
+            encabezado = next(csv.reader(entrada), [])
+        if encabezado != columnas:
+            respaldo = archivo.with_name(f"decisiones_anterior_{datetime.now():%Y%m%d_%H%M%S}.csv")
+            archivo.replace(respaldo)
+            logger.warning("Encabezado CSV cambió; registro anterior guardado en %s", respaldo.name)
+            nuevo = True
     with archivo.open("a", newline="", encoding="utf-8") as salida:
         escritor = csv.DictWriter(salida, fieldnames=columnas, extrasaction="ignore")
         if nuevo:
