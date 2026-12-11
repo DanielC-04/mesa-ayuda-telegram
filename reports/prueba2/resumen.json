@@ -1,0 +1,106 @@
+{
+  "v1": {
+    "fecha": "2026-12-11T16:41:29",
+    "n_tickets": 60,
+    "area_modelo": {
+      "f1_macro": 0.661,
+      "exactitud": 0.667,
+      "f1_por_clase": {
+        "atención general": 0.636,
+        "devoluciones": 0.632,
+        "facturación y pagos": 0.889,
+        "soporte técnico": 0.667,
+        "ventas": 0.48
+      }
+    },
+    "area_reglas": {
+      "f1_macro": 0.579,
+      "exactitud": 0.583,
+      "f1_por_clase": {
+        "atención general": 0.476,
+        "devoluciones": 0.471,
+        "facturación y pagos": 0.783,
+        "soporte técnico": 0.564,
+        "ventas": 0.6
+      }
+    },
+    "urgencia_modelo": {
+      "f1_macro": 0.535,
+      "exactitud": 0.533,
+      "f1_por_clase": {
+        "baja": 0.4,
+        "crítica": 0.667,
+        "media": 0.538
+      }
+    },
+    "urgencia_reglas": {
+      "f1_macro": 0.474,
+      "exactitud": 0.483,
+      "f1_por_clase": {
+        "baja": 0.333,
+        "crítica": 0.571,
+        "media": 0.516
+      }
+    },
+    "recall_critica_con_umbral": 0.65,
+    "recall_critica_reglas": 0.4,
+    "acciones": {
+      "derivar_persona": 38,
+      "crear_ticket": 16,
+      "responder_faq": 6
+    },
+    "faq_con_confirmacion": 0
+  },
+  "v2": {
+    "fecha": "2026-12-11T16:41:30",
+    "n_tickets": 60,
+    "area_modelo": {
+      "f1_macro": 0.803,
+      "exactitud": 0.8,
+      "f1_por_clase": {
+        "atención general": 0.857,
+        "devoluciones": 0.857,
+        "facturación y pagos": 0.889,
+        "soporte técnico": 0.7,
+        "ventas": 0.71
+      }
+    },
+    "area_reglas": {
+      "f1_macro": 0.579,
+      "exactitud": 0.583,
+      "f1_por_clase": {
+        "atención general": 0.476,
+        "devoluciones": 0.471,
+        "facturación y pagos": 0.783,
+        "soporte técnico": 0.564,
+        "ventas": 0.6
+      }
+    },
+    "urgencia_modelo": {
+      "f1_macro": 0.647,
+      "exactitud": 0.633,
+      "f1_por_clase": {
+        "baja": 0.571,
+        "crítica": 0.824,
+        "media": 0.545
+      }
+    },
+    "urgencia_reglas": {
+      "f1_macro": 0.474,
+      "exactitud": 0.483,
+      "f1_por_clase": {
+        "baja": 0.333,
+        "crítica": 0.571,
+        "media": 0.516
+      }
+    },
+    "recall_critica_con_umbral": 0.7,
+    "recall_critica_reglas": 0.4,
+    "acciones": {
+      "derivar_persona": 29,
+      "crear_ticket": 25,
+      "responder_faq": 6
+    },
+    "faq_con_confirmacion": 0
+  }
+}

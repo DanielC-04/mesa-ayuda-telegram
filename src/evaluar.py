@@ -18,12 +18,12 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 
 def _validar_folds(tarea, nombre, representacion, usar_traducciones, usar_faq,
-                   probabilidades=False):
+                   probabilidades=False, usar_propios=False):
     """Ajusta los cinco folds y conserva predicciones de los tickets originales."""
     datos = pd.read_csv(RAIZ / "data" / "processed" / "tickets_es.csv", encoding="utf-8")
     particiones = pd.read_csv(RAIZ / "data" / "processed" / "particiones.csv", encoding="utf-8")
     datos = datos.merge(particiones[["id", "particion"]], on="id", validate="one_to_one")
-    extras = entrenar.datos_extra(tarea, usar_traducciones, usar_faq)
+    extras = entrenar.datos_extra(tarea, usar_traducciones, usar_faq, usar_propios)
     y = datos[tarea].astype(str).to_numpy()
     textos = datos["texto_limpio"].astype(str).to_numpy()
     predicciones = np.empty(len(datos), dtype=object)
@@ -66,10 +66,10 @@ def _validar_folds(tarea, nombre, representacion, usar_traducciones, usar_faq,
 
 
 def probabilidades_oof(tarea, nombre, representacion="palabras",
-                       usar_traducciones=False, usar_faq=False):
+                       usar_traducciones=False, usar_faq=False, usar_propios=False):
     """Devuelve probabilidades fuera de muestra solo para tickets españoles."""
     _, datos, probabilidades = _validar_folds(
-        tarea, nombre, representacion, usar_traducciones, usar_faq, True
+        tarea, nombre, representacion, usar_traducciones, usar_faq, True, usar_propios
     )
     salida = pd.DataFrame({"id": datos["id"].to_numpy(), "real": datos[tarea].astype(str).to_numpy()})
     for indice, clase in enumerate(sorted(salida["real"].unique())):

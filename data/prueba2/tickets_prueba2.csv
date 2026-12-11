@@ -1,0 +1,61 @@
+id,texto,area,urgencia,autor,notas
+1,"hola oye como cambio el nombre de mi red wifi q me sale el de fabrica",soporte técnico,baja,A,generado con IA
+2,"el celu se desconecta solo del 4g cuando entro al metro y despues no vuelve a agarrar hasta q lo reinicio",soporte técnico,media,A,generado con IA
+3,"cuanto falta pa q salga la boleta de este mes",facturación y pagos,baja,A,generado con IA
+4,"oye me descontaron 95 lucas de la tarjeta x una deuda q ni existe revisen xfa q me dejaron sin plata",facturación y pagos,crítica,A,generado con IA
+5,"quiero cambiar mi plan de celu x uno con mas gigas pq siempre quedo corto antes de fin de mes",ventas,media,A,generado con IA
+6,"hice la portabilidad pa hoy en la manana y la wea fallo quede sin chip viejo ni nuevo necesito linea ya",ventas,crítica,A,"generado con IA; ambiguo con soporte técnico: quedó sin línea pero el origen es una portabilidad fallida"
+7,"oye si devuelvo una compra online me piden la caja cerrada o puedo llevarlo abierto con la boleta nomas",devoluciones,baja,A,generado con IA
+8,"me llego el cargador rapido q pedi pero viene sin el cable usb c adentro de la caja",devoluciones,media,A,generado con IA
+9,"llevo como una semana esperando q me respondan un reclamo y nadie pesca q onda",atención general,media,A,generado con IA
+10,"oye en mi cuenta me estan saliendo las llamadas y boletas de otro loco nada q ver arreglen eso ahora",atención general,crítica,A,"generado con IA; ambiguo con soporte técnico: es una falla de la app pero implica filtración grave de datos de otro cliente"
+11,"Buenas tardes, disculpe la molestia, le escribo porque mi nieto me dijo que el aparatito del internet tiene una luz verde que antes no parpadeaba y ahora sí, aunque la televisión y el teléfono me siguen funcionando normal, quería saber si eso significa que tengo que hacer algo o lo dejo así nomás.",soporte técnico,baja,B,generado con IA
+12,"Estimados, desde anoche cerca de las once se cortó completamente la línea fija y el internet de la casa, probé desenchufando el equipo como me enseñaron una vez pero sigue todo apagado y vivo sola, necesito por favor que lo arreglen hoy mismo porque no tengo cómo comunicarme con mis hijos si me pasa algo.",soporte técnico,crítica,B,generado con IA
+13,"Hola buenas tardes, quería consultar si todavía se puede pagar la cuenta en efectivo en Servipag o si ahora es obligatorio hacerlo por internet, porque a mí me cuesta usar el computador y prefiero llevar el papel impreso como siempre lo he hecho.",facturación y pagos,baja,B,generado con IA
+14,"Señorita, le escribo preocupado porque este mes la boleta vino por cuarenta y dos mil pesos y yo siempre pago treinta y cinco mil, no he pedido ningún canal adicional ni nada distinto, quizás fue un reajuste pero me gustaría que alguien me lo revise por favor.",facturación y pagos,media,B,generado con IA
+15,"Buenas tardes, llamé la semana pasada para contratar el internet en el departamento de mi hija donde nos vamos a mudar, me dijeron que el técnico vendría hoy en la mañana sin falta y ya son las cuatro de la tarde y no llega nadie, necesito saber si van a venir hoy porque mañana entrego las llaves.",ventas,crítica,B,"generado con IA; ambiguo con atención general: reclama incumplimiento de visita, pero corresponde a una instalación de venta recién contratada"
+16,"Hola, quisiera saber si ustedes venden teléfonos celulares sencillos con botones grandes para adulto mayor, porque el que tengo ya está viejito y la batería me dura muy poco, pero no quiero cambiar mi número de siempre, solo renovar el aparatito si es que tienen en la tienda.",ventas,media,B,generado con IA
+17,"Buenas tardes, hace diez días compré un teléfono en la sucursal del centro y me dijeron que si tenía algún problema podía traerlo, resulta que cuando me llaman casi no escucho a la otra persona aunque subo todo el volumen, quisiera saber cómo hacer válida la garantía por favor.",devoluciones,media,B,"generado con IA; ambiguo con soporte técnico: describe falla de audio del equipo, pero solicita hacer válida la garantía de compra"
+18,"Por favor necesito ayuda urgente, encargué un celular por la página con ayuda de mi sobrina y cuando llegó el repartidor y abrimos la caja venía el vidrio completamente quebrado y el cargador suelto, pagué con mi pensión y necesito que me devuelvan el dinero o me manden uno bueno hoy mismo.",devoluciones,crítica,B,generado con IA
+19,"Muy buenos días, quisiera saber en qué dirección exacta queda la sucursal de ustedes en Ñuñoa y si atienden los días sábado en la mañana, porque durante la semana se me hace difícil ir por mis controles médicos.",atención general,baja,B,generado con IA
+20,"Estimados, quería consultar cómo puedo cambiar el correo electrónico registrado en mi ficha de cliente, porque el antiguo ya no lo uso y ahora tengo uno nuevo que es marta.soto@ejemplo.cl, muchas gracias por su tiempo.",atención general,baja,B,generado con IA
+21,"OTRA VEZ EL WIFI ANDA COMO RÍO DE CACA!! llevo toda la tarde con cortes cada cinco minutos, hagan algo luego!!",soporte técnico,media,C,generado con IA
+22,"ME ROBARON EL ACCESO A MI CUENTA!! me llegó un correo de cambio de clave que YO NO PEDÍ y ya no puedo entrar!! BLOQUEEN TODO AHORA!!",soporte técnico,crítica,C,generado con IA
+23,"POR QUÉ ME SIGUE APARECIENDO DEUDA SI PAGUÉ HACE TRES DÍAS?! revisen sus sistemas de una vez!!",facturación y pagos,media,C,generado con IA
+24,"ME CORTARON EL INTERNET TENIENDO LA BOLETA PAGADA!! esto es una vergüenza, tengo el comprobante aquí, RECONECTEN AL TIRO!!",facturación y pagos,crítica,C,"generado con IA; ambiguo con soporte técnico: tiene el servicio cortado, pero la causa es un error de registro de pago"
+25,"CUÁNTO CUESTA EL PLAN DE 600 MEGAS SIN CONTRATO?! respóndanme directo sin tanto rodeo!!",ventas,baja,C,generado con IA
+26,"COMPRÉ UN CELULAR CON DESPACHO EXPRESS PARA HOY, YA ME COBRARON Y NI SIQUIERA ME LLEGA LA CONFIRMACIÓN!! NECESITO EL EQUIPO HOY!!",ventas,crítica,C,"generado con IA; ambiguo con facturación y pagos: menciona que ya le cobraron, pero el problema central es la confirmación del pedido"
+27,"INGRESÉ UNA DEVOLUCIÓN HACE UNA SEMANA Y SIGUE PEGADA EN REVISIÓN!! hasta cuándo piensan demorarse?!",devoluciones,media,C,generado con IA
+28,"DEVOLVÍ LOS AUDÍFONOS HACE UN MES, TIENEN EL PRODUCTO EN BODEGA Y TODAVÍA NO ME DEVUELVEN MI PLATA!! SON UNOS SINVERGÜENZAS!!",devoluciones,crítica,C,generado con IA
+29,"A QUÉ HORA ATIENDEN POR TELÉFONO?! llevo rato buscando el número!!",atención general,baja,C,generado con IA
+30,"ALGUIEN CONTRATÓ UN PLAN CON MI RUT 11.111.111-1 SIN MI AUTORIZACIÓN!! EXIJO HABLAR CON UN SUPERVISOR AHORA MISMO O VOY AL SERNAC!!",atención general,crítica,C,"generado con IA; ambiguo con ventas: se contrató un plan sin permiso, pero es una denuncia grave de suplantación de identidad"
+31,"hola como actulizo la app de nexo conecta en android q me dice vercion antigua",soporte técnico,baja,D,generado con IA
+32,"no me deja entrar a la app me tira eror de servidor cada ves q pongo mi clave",soporte técnico,media,D,generado con IA
+33,"intente pagar la buelta con tarjeta de debito en la paguina y me rechaza el pago siempre",facturación y pagos,media,D,generado con IA
+34,"urgente me cobaron dos beses la mensualida en la targeta necesito q anulen un cobro ya",facturación y pagos,crítica,D,generado con IA
+35,"tienen stok del router wifi 6 en la tienda onlein",ventas,baja,D,generado con IA
+36,"quiero contratar fibra pa mi depa nuevo esta semna pero en la web no me tomo la promocion",ventas,media,D,generado con IA
+37,"cual es el plaso para devolver una compra q hise por internet",devoluciones,baja,D,generado con IA
+38,"el cargdor q compre ayer saca chispas y se calenta caleta!! peligroso quiero devolusion inmediata",devoluciones,crítica,D,generado con IA
+39,"nesecito ablar con una persona real xfa el menu automatico no me sirve pa mi caso",atención general,media,D,generado con IA
+40,"ayuda urjente mi papa es adulto mallor esta sin telefono desde ayer y nadie nos contesta el reclamo mi fono es +56 9 1111 2222",atención general,crítica,D,"generado con IA; ambiguo con soporte técnico: menciona falta de teléfono, pero el foco es la emergencia sin respuesta de un reclamo"
+41,"Hola, ¿cómo puedo activar el modo invitado en el router?",soporte técnico,baja,E,generado con IA
+42,"Buenas tardes. Mi línea móvil fue suspendida por error hace una hora y la necesito activa hoy por un tema médico familiar. ¿Pueden revisarlo urgente?",soporte técnico,crítica,E,generado con IA
+43,"Dónde veo mis boletas?",facturación y pagos,baja,E,generado con IA
+44,"Hola, necesito solicitar una repactación por dos boletas atrasadas para evitar el corte.",facturación y pagos,media,E,generado con IA
+45,"Hola, ¿qué requisitos piden para portar un número desde otra compañía?",ventas,baja,E,generado con IA
+46,"Buenas, quisiera saber si puedo subir mi plan hogar a una velocidad mayor manteniendo el mismo router.",ventas,media,E,generado con IA
+47,"Hola, ¿puedo cambiar unos audífonos sellados por otro color en sucursal?",devoluciones,baja,E,generado con IA
+48,"Buenas tardes, hoy recibí mi pedido de la tienda online pero la caja venía vacía, sin el celular adentro. Necesito solución urgente.",devoluciones,crítica,E,generado con IA
+49,"Horarios de sucursal Providencia?",atención general,baja,E,generado con IA
+50,"Hola, quisiera saber cómo hacer el cambio de titularidad del contrato de internet hogar.",atención general,media,E,generado con IA
+51,"Hola, en la oficina y en la casa tenemos fibra con ustedes y desde ayer la latencia subió a 200 ms con pérdida de paquetes en videollamadas, ya probé por cable directo al ONT y sigue igual.",soporte técnico,media,F,generado con IA
+52,"Caída total de la fibra en el local desde las 8:30, el ONT tiene la luz LOS en rojo y estamos sin POS ni facturación electrónica, necesito técnico hoy mismo.",soporte técnico,crítica,F,generado con IA
+53,"Consulta rápida: cómo paso la cuenta de la pyme de boleta a factura electrónica mensual?",facturación y pagos,baja,F,generado con IA
+54,"Nos bloquearon la cuenta empresa por una supuesta factura impaga que ya transferimos el lunes, necesito desbloqueo urgente o no podemos emitir despachos.",facturación y pagos,crítica,F,generado con IA
+55,"Hola, necesito cotizar 6 planes móviles corporativos y un enlace de fibra simétrica para nuestra bodega.",ventas,baja,F,generado con IA
+56,"Contratamos activación de fibra y dos líneas móviles para la apertura de nuestra sucursal hoy a las 14:00 y todavía no aprovisionan nada, urge activación ahora.",ventas,crítica,F,generado con IA
+57,"Hola, cómo tramito la devolución de un router mesh que compré para la casa y no es compatible con nuestro switch?",devoluciones,baja,F,"generado con IA; ambiguo con soporte técnico: habla de incompatibilidad con switch, pero pide tramitar devolución de la compra"
+58,"Pedimos 5 cargadores USB-C para los equipos de trabajo y 2 llegaron con el conector doblado, necesitamos cambio por garantía.",devoluciones,media,F,generado con IA
+59,"Hola, necesito dejar un reclamo formal por la mala atención que recibí ayer en la sucursal de Las Condes al intentar retirar unos chips de la empresa.",atención general,media,F,generado con IA
+60,"Grave problema de privacidad: en el portal de nuestra pyme aparecieron los datos tributarios y teléfonos de otro cliente, nuestro RUT es 22.222.222-2 y correo pedro.rojas@ejemplo.cl, escalen esto ya.",atención general,crítica,F,generado con IA

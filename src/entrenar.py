@@ -58,9 +58,21 @@ def cargar_faq():
     return validar_datos.preguntas_faq(datos)
 
 
-def datos_extra(tarea, usar_traducciones, usar_faq):
+def cargar_propios():
+    """Carga los 80 tickets propios. Solo para la versión 2: en la versión 1
+    eran la prueba final y nunca se usaron para entrenar."""
+    ruta = RAIZ / "data" / "propios" / "tickets_propios.csv"
+    return pd.read_csv(ruta, encoding="utf-8-sig")
+
+
+def datos_extra(tarea, usar_traducciones, usar_faq, usar_propios=False):
     """Devuelve ejemplos adicionales; las FAQ solo tienen etiqueta de área."""
     filas = []
+    if usar_propios:
+        propios = cargar_propios()
+        limpios = preprocesar.preprocesar_lote(propios["texto"].tolist())
+        filas.extend({"texto_limpio": texto, "etiqueta": etiqueta}
+                     for texto, etiqueta in zip(limpios, propios[tarea]))
     if usar_traducciones:
         traducciones = cargar_traducciones()
         filas.extend({"texto_limpio": r.texto_limpio, "etiqueta": getattr(r, tarea)}
@@ -78,26 +90,32 @@ def datos_extra(tarea, usar_traducciones, usar_faq):
 
 
 def entrenar_final(tarea, nombre, representacion="palabras", usar_traducciones=False,
-                   usar_faq=False):
+                   usar_faq=False, usar_propios=False, carpeta=None):
     """Entrena con todo el español y los extras elegidos, y guarda el modelo."""
     if tarea not in {"area", "urgencia"}:
         raise ValueError("tarea debe ser 'area' o 'urgencia'")
     datos = pd.read_csv(RAIZ / "data" / "processed" / "tickets_es.csv", encoding="utf-8")
-    extras = datos_extra(tarea, usar_traducciones, usar_faq)
+    extras = datos_extra(tarea, usar_traducciones, usar_faq, usar_propios)
     textos = datos["texto_limpio"].astype(str).tolist() + extras["texto_limpio"].astype(str).tolist()
     etiquetas = datos[tarea].astype(str).tolist() + extras["etiqueta"].astype(str).tolist()
     modelo = crear_modelo(nombre, representacion, tarea)
     modelo.fit(textos, etiquetas)
-    destino = RAIZ / "models" / f"{tarea}.joblib"
+    destino = Path(carpeta or RAIZ / "models") / f"{tarea}.joblib"
     destino.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(modelo, destino)
     return modelo
 
 
-def entrenar_todo():
-    """Entrena los dos clasificadores y guarda el índice de FAQ aprobado."""
-    area = entrenar_final("area", "regresion_logistica", "palabras", True, True)
-    urgencia = entrenar_final("urgencia", "regresion_logistica", "palabras", True, False)
+def entrenar_todo(usar_propios=False, carpeta=None):
+    """Entrena los dos clasificadores y guarda el índice de FAQ aprobado.
+
+    usar_propios=True entrena la versión 2 (agrega los 80 tickets propios).
+    """
+    carpeta = Path(carpeta or RAIZ / "models")
+    area = entrenar_final("area", "regresion_logistica", "palabras", True, True,
+                          usar_propios, carpeta)
+    urgencia = entrenar_final("urgencia", "regresion_logistica", "palabras", True, False,
+                              usar_propios, carpeta)
     filas = []
     preguntas = []
     for faq in cargar_faq():
@@ -108,7 +126,7 @@ def entrenar_todo():
                 preguntas.append(limpio)
     vectorizador = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=1)
     matriz = vectorizador.fit_transform(preguntas)
-    destino = RAIZ / "models" / "faq.joblib"
+    destino = carpeta / "faq.joblib"
     joblib.dump({"vectorizador": vectorizador, "matriz": matriz, "filas": filas}, destino)
     return area, urgencia
 

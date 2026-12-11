@@ -1,6 +1,7 @@
 """Calcula umbrales con validación cruzada y preguntas frecuentes aprobadas."""
 
 import json
+from pathlib import Path
 from datetime import date
 
 import numpy as np
@@ -89,24 +90,29 @@ def curva_faq(faq, textos_kaggle):
     return (float(valida.iloc[0].t) if not valida.empty else float(curva.iloc[-1].t)), curva
 
 
-def main():
-    """Calcula y guarda curvas y valores usando únicamente Kaggle y FAQ."""
+def main(usar_propios=False, carpeta_modelos=None, carpeta_informes=None):
+    """Calcula y guarda curvas y valores, evaluando únicamente con Kaggle.
+
+    En la versión 2 los tickets propios se agregan solo al entrenamiento de
+    cada fold; los umbrales se siguen midiendo con Kaggle y las FAQ."""
     # Los cortes se fijaron antes de mirar las curvas: recall crítica 0,80,
     # exactitud de área 0,85 y precisión FAQ 0,90.
-    oof_u = evaluar.probabilidades_oof("urgencia", "regresion_logistica", "palabras", True, False)
+    oof_u = evaluar.probabilidades_oof("urgencia", "regresion_logistica", "palabras", True, False,
+                                       usar_propios)
     clases_u = [c for c in oof_u.columns if c not in {"id", "real"}]
     umbral_c, curva_c = elegir_umbral_critica(oof_u.real, oof_u[clases_u].to_numpy(), clases_u)
-    oof_a = evaluar.probabilidades_oof("area", "regresion_logistica", "palabras", True, True)
+    oof_a = evaluar.probabilidades_oof("area", "regresion_logistica", "palabras", True, True,
+                                       usar_propios)
     clases_a = [c for c in oof_a.columns if c not in {"id", "real"}]
     umbral_a, curva_a = elegir_umbral_area(oof_a.real, oof_a[clases_a].to_numpy(), clases_a)
     faq = entrenar.cargar_faq()
     kaggle = pd.read_csv(RAIZ / "data" / "processed" / "tickets_es.csv", encoding="utf-8")
     negativos = kaggle.sample(n=min(200, len(kaggle)), random_state=42)["texto_limpio"].astype(str).tolist()
     umbral_f, curva_f = curva_faq(faq, negativos)
-    informes = RAIZ / "reports"
-    modelos = RAIZ / "models"
-    informes.mkdir(exist_ok=True)
-    modelos.mkdir(exist_ok=True)
+    informes = Path(carpeta_informes or RAIZ / "reports")
+    modelos = Path(carpeta_modelos or RAIZ / "models")
+    informes.mkdir(parents=True, exist_ok=True)
+    modelos.mkdir(parents=True, exist_ok=True)
     curva_a.to_csv(informes / "curva_cobertura_area.csv", index=False, encoding="utf-8")
     curva_c.to_csv(informes / "curva_critica.csv", index=False, encoding="utf-8")
     curva_f.to_csv(informes / "curva_faq.csv", index=False, encoding="utf-8")
