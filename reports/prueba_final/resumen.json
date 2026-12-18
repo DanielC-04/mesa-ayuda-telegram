@@ -1,0 +1,52 @@
+{
+  "fecha": "2026-12-06T15:26:31",
+  "n_tickets": 80,
+  "area_modelo": {
+    "f1_macro": 0.747,
+    "exactitud": 0.75,
+    "f1_por_clase": {
+      "atención general": 0.621,
+      "devoluciones": 0.788,
+      "facturación y pagos": 0.909,
+      "soporte técnico": 0.706,
+      "ventas": 0.71
+    }
+  },
+  "area_reglas": {
+    "f1_macro": 0.673,
+    "exactitud": 0.662,
+    "f1_por_clase": {
+      "atención general": 0.519,
+      "devoluciones": 0.857,
+      "facturación y pagos": 0.875,
+      "soporte técnico": 0.522,
+      "ventas": 0.593
+    }
+  },
+  "urgencia_modelo": {
+    "f1_macro": 0.59,
+    "exactitud": 0.588,
+    "f1_por_clase": {
+      "baja": 0.545,
+      "crítica": 0.638,
+      "media": 0.586
+    }
+  },
+  "urgencia_reglas": {
+    "f1_macro": 0.508,
+    "exactitud": 0.537,
+    "f1_por_clase": {
+      "baja": 0.286,
+      "crítica": 0.649,
+      "media": 0.591
+    }
+  },
+  "recall_critica_con_umbral": 0.792,
+  "recall_critica_reglas": 0.5,
+  "acciones": {
+    "derivar_persona": 51,
+    "responder_faq": 19,
+    "crear_ticket": 10
+  },
+  "faq_con_confirmacion": 6
+}
