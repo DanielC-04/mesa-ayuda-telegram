@@ -15,8 +15,12 @@ __pycache__/
 # Datos descargados o procesados; se conservan los marcadores
 /data/raw/*
 !/data/raw/.gitkeep
+# Copia de respaldo de Kaggle (CC BY 4.0) para que el notebook de Colab corra sin credenciales
+!/data/raw/dataset-tickets-multi-lang3-4k.csv
 /data/processed/*
 !/data/processed/.gitkeep
+# Traducciones con MarianMT: tardan y necesitan PyTorch, así que se versionan
+!/data/processed/tickets_traducidos.csv
 /models/*
 !/models/.gitkeep
 
