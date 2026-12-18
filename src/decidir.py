@@ -72,12 +72,19 @@ class Asistente:
                          prob_urgencia=float(urg_probs[urg_i]), prob_critica=p_critica,
                          similitud_faq=similitud)
         calza_faq = faq_i >= 0 and similitud >= self.umbrales["umbral_faq"]
-        if p_critica >= self.umbrales["umbral_critica"]:
+        if es_emergencia(limpio):
+            # Las emergencias de seguridad o dinero van SIEMPRE a una persona,
+            # aunque el modelo no las marque como críticas (corrección del
+            # 11/12: antes solo se revisaba dentro de la rama crítica, y
+            # «me hackearon la cuenta y cambiaron la clave» recibía una
+            # respuesta frecuente). El motivo empieza con "urgencia crítica"
+            # para que el bot lo avise con la marca de crítico.
+            resultado.update(motivo="urgencia crítica: emergencia de seguridad o dinero")
+        elif p_critica >= self.umbrales["umbral_critica"]:
             # Opción B (5/12): un crítico que calza con una pregunta frecuente
             # recibe la respuesta, pero con "confirmar": si al cliente no le
-            # sirve o no contesta, el bot lo deriva a una persona. Las
-            # emergencias de seguridad o dinero van directo a una persona.
-            if calza_faq and not es_emergencia(limpio):
+            # sirve o no contesta, el bot lo deriva a una persona.
+            if calza_faq:
                 faq_id, _, _, respuesta = filas[faq_i]
                 resultado.update(accion="responder_faq", confirmar=True,
                                  motivo="urgencia crítica con pregunta frecuente: "

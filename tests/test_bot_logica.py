@@ -37,6 +37,12 @@ def test_plan_derivacion_critica():
     assert p["aviso_grupo"].startswith("🔴 CRÍTICO")
 
 
+def test_plan_emergencia_se_avisa_como_critica_aunque_urgencia_sea_baja():
+    p = planificar(base(accion="derivar_persona", urgencia="baja",
+                        motivo="urgencia crítica: emergencia de seguridad o dinero"), "C-1")
+    assert p["derivado"] and p["aviso_grupo"].startswith("🔴 CRÍTICO")
+
+
 def test_plan_revisar_area():
     p = planificar(base(accion="derivar_persona", motivo="el modelo duda del área"), "C-1")
     assert p["aviso_grupo"].startswith("🟡 REVISAR ÁREA")

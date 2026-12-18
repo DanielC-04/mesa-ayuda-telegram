@@ -59,7 +59,18 @@ def test_emergencia_va_a_persona_aunque_calce_faq(monkeypatch):
     monkeypatch.setattr("src.decidir.preprocesar.preprocesar", lambda texto: texto.lower().strip())
     resultado = _asistente(p_critica=.9).clasificar("internet reiniciar hackear")
     assert resultado["accion"] == "derivar_persona"
-    assert resultado["motivo"] == "urgencia crítica"
+    assert resultado["motivo"].startswith("urgencia crítica")
+
+
+def test_emergencia_va_a_persona_aunque_el_modelo_no_la_marque_critica(monkeypatch):
+    # Caso real del 11/12: baja probabilidad de crítica y calza con una
+    # pregunta frecuente, pero es un hackeo: debe ir a una persona.
+    monkeypatch.setattr("src.decidir.preprocesar.preprocesar", lambda texto: texto.lower().strip())
+    resultado = _asistente(p_critica=.1).clasificar("internet reiniciar hackear")
+    assert resultado["accion"] == "derivar_persona"
+    assert resultado["confirmar"] is False
+    assert resultado["respuesta"] is None
+    assert resultado["motivo"] == "urgencia crítica: emergencia de seguridad o dinero"
 
 
 def test_es_emergencia_busca_palabras_y_frases_completas():
